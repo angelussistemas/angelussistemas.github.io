@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E1216">
+<title>Angelu's Sistemas</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icone-512.png">
+<link rel="apple-touch-icon" href="./icone-512.png">
+<style>
+:root{--f:#1E1216;--rosa:#B3124F;--rosa-s:#f7e3eb;--linha:#e6e1e3;--muted:#6b6468;--ok:#1d7a46;--alerta:#b06a00;--perigo:#b3261e;--fundo:#f4f1f2}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--fundo);color:#1d1a1b;font-size:15px;-webkit-text-size-adjust:100%}
+header{background:var(--f);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px;letter-spacing:.2px}header h1 small{font-weight:400;color:#cdb9c1;font-size:13px;margin-left:8px}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+nav button{background:transparent;color:#e9dce1;border:1px solid transparent;padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px}
+nav button.on{background:#fff;color:var(--f)}
+main{max-width:1180px;margin:22px auto;padding:0 14px 40px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:20px;margin-bottom:18px}
+h2{margin:0 0 6px;font-size:20px}h3{margin:0 0 10px;font-size:17px}
+label{display:block;font-weight:600;font-size:13.5px;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cfc7cb;border-radius:10px;font-size:16px;background:#fff;font-family:inherit;color:inherit}
+textarea{resize:vertical;min-height:60px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:0 14px}.grade .dois{grid-column:span 2}.grade .tudo{grid-column:1/-1}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{padding:10px 16px;border:0;border-radius:10px;font-weight:700;font-size:14.5px;cursor:pointer;background:#ece6e8;color:#1d1a1b;font-family:inherit}
+button:disabled{opacity:.5;cursor:default}
+button.peq{padding:6px 11px;font-size:13px}.ouro{background:var(--rosa);color:#fff}.limpo{background:transparent;border:1px solid var(--linha)}.perigo{color:var(--perigo)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 13px;border-radius:999px;border:1px solid #cfc7cb;background:#fff;font-weight:600;cursor:pointer;font-size:13.5px}
+.chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 16px}.kpi small{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.05em}.kpi b{display:block;font-size:24px;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 8px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:middle}th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12px;color:#fff;white-space:nowrap}.pill.ok{background:var(--ok)}.pill.baixo{background:var(--alerta)}.pill.zero{background:var(--perigo)}.pill.cinza{background:#9a9195}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--rosa-s);color:var(--rosa);white-space:nowrap}
+.muted{color:var(--muted);font-size:13px}.mono{font-family:Consolas,ui-monospace,monospace}
+.chave{font-family:Consolas,ui-monospace,monospace;font-size:15px;word-break:break-all;background:#faf6f7;border:1px dashed var(--rosa);border-radius:10px;padding:14px;margin:12px 0;user-select:all}
+.resumo{background:#f7f2f4;border-radius:10px;padding:10px 14px;margin-top:12px}
+.vazio{padding:26px;text-align:center;color:var(--muted)}
+.login{max-width:380px;margin:12vh auto}.login h2{margin-bottom:4px}
+.aviso{background:#fff4dc;border:1px solid #edd49a;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--f);color:#fff;padding:11px 18px;border-radius:999px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:9;max-width:92vw;text-align:center}
+.acoes{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.sync{font-size:12px;color:#cdb9c1}
+/* celular: tabela vira cartões */
+@media (max-width:760px){
+  header{padding:12px 14px}header h1 small{display:none}nav{margin-left:0;width:100%}nav button{flex:1;padding:8px 6px;font-size:13px}
+  .kpis{grid-template-columns:repeat(2,1fr)}.kpis .kpi:last-child{grid-column:1/-1}
+  .grade{grid-template-columns:1fr}.grade .dois{grid-column:auto}
+  table.lista,table.lista tbody,table.lista tr,table.lista td{display:block;width:100%}table.lista tr.cab{display:none}
+  table.lista tr{border:1px solid var(--linha);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  table.lista td{border:0;padding:3px 0}table.lista td.r{text-align:left}.acoes{justify-content:flex-start;margin-top:6px}
+  .card{padding:16px}
+}
+</style></head>
+<body>
+<div id="raiz"><p class="vazio">Carregando…</p></div>
+<div id="toast" hidden></div>
+<script type="module">
+/* =====================================================================
+   ANGELU'S SISTEMAS · painel de clientes e licenças
+   Abre no celular e no computador. Os dados ficam na nuvem, só na conta do Caio.
+   A chave secreta que gera as licenças fica SÓ no aparelho (nunca vai para a nuvem).
+   ===================================================================== */
+const FB = {"apiKey": "AIzaSyDJ2RSGuGGQKvX37xhdAFMVGqVIX5nlLoU", "authDomain": "mestre-espeteiro.firebaseapp.com", "projectId": "mestre-espeteiro", "storageBucket": "mestre-espeteiro.firebasestorage.app", "messagingSenderId": "880543810274", "appId": "1:880543810274:web:3e020f11570d5cec83d4bb"};
+const ADMIN = "caiodocumentos12@gmail.com";
+const SISTEMAS = ["Robô de Atendimento", "Robô de Envio", "Conferente NCM", "Mestre Gastrobar", "Mestre Espetinho", "Mestre Padeiro", "Outro"];
+const NUVEM = "Mestre Espetinho";            // licença renovada direto na nuvem
+const PREFIXO = "MESTRE-GASTROBAR";          // formato que os programas conferem (não mudar)
+const PUBLICA = "3d5ff92214efd73ebf6d8b7675490e5dad0d9410db5081aae185e93d0d85a636";
+const LS_SEGREDO = "angelus_segredo";
+const DIA = 86400000, BASE = Date.UTC(2024, 0, 1);
+const ALFA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+
+let D = { clientes: [], chaves: [] }, lojas = [], aba = "clientes", form = null, busca = "", nova = null, segredo = null, usuario = null, sinc = "";
+let G = { clienteId: "", codigo: "", de: "", ate: "", valor: "", periodo: { d: 30 } };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const daIso = s => { const [a, m, d] = String(s).split("-").map(Number); return new Date(a, m - 1, d) };
+const br = s => s ? String(s).split("-").reverse().join("/") : "—";
+const brl = v => (+v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const hoje0 = () => { const h = new Date(); h.setHours(0, 0, 0, 0); return h };
+const num = v => +String(v ?? "").replace(/\./g, "").replace(",", ".") || 0;
+const zap = n => { let d = String(n || "").replace(/\D/g, ""); if (!d) return ""; if (d.length <= 11) d = "55" + d; return d };
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3500) }
+const lerLS = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
+const gravarLS = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v) } catch (e) { } };
+const comChave = c => c.sistema !== NUVEM;
+
+/* ---------------- nuvem (Firebase) ---------------- */
+const V = "10.12.2", base = `https://www.gstatic.com/firebasejs/${V}/`;
+const [{ initializeApp }, A, F] = await Promise.all([import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")]);
+const app = initializeApp(FB), auth = A.getAuth(app);
+let db; try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }) } catch (e) { db = F.getFirestore(app) }
+const docPainel = () => F.doc(db, "lojas", usuario.uid, "angelus", "painel");
+async function salvar() {
+  sinc = "Salvando…"; desenharTopo();
+  try { await F.setDoc(docPainel(), { clientes: D.clientes, chaves: D.chaves, atualizadoEm: Date.now() }); sinc = "" }
+  catch (e) { sinc = "Sem internet: salva quando voltar"; toast("Não consegui salvar na nuvem agora: " + (e.code || e.message)) }
+  desenharTopo();
+}
+let pararOuvir = null;
+function ouvir() {
+  pararOuvir && pararOuvir();
+  pararOuvir = F.onSnapshot(docPainel(), s => {
+    if (s.exists()) { const x = s.data(); D = { clientes: x.clientes || [], chaves: x.chaves || [] } }
+    if (!form) desenhar(); else desenharTopo();
+  }, e => toast("Não consegui ler os dados: " + (e.code || e.message)));
+  carregarLojas();
+}
+async function carregarLojas() {
+  try { const s = await F.getDocs(F.collection(db, "lojas")); lojas = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(l => l.id !== usuario.uid && l.licenca) }
+  catch (e) { lojas = [] }
+  if (!form) desenhar();
+}
+const lojaDe = c => c.email ? lojas.find(l => String(l.email || "").toLowerCase() === c.email.toLowerCase()) : null;
+async function renovarLoja(l, fimISO, preco) {
+  const fim = new Date(fimISO + "T23:59:59").getTime();
+  await F.setDoc(F.doc(db, "lojas", l.id), { licenca: { fim, plano: "mensal", preco: preco || 0, renovadaEm: Date.now() } }, { merge: true });
+  l.licenca = { ...(l.licenca || {}), fim, plano: "mensal", preco };
+}
+
+/* ---------------- chaves (assinatura Ed25519, só neste aparelho) ---------------- */
+const hexDe = u8 => [...u8].map(b => b.toString(16).padStart(2, "0")).join("");
+const deHex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const b64url = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+function b32(buf) { let bits = 0, val = 0, s = ""; for (const b of buf) { val = ((val << 8) | b) & 0xffff; bits += 8; while (bits >= 5) { s += ALFA[(val >>> (bits - 5)) & 31]; bits -= 5 } } if (bits > 0) s += ALFA[(val << (5 - bits)) & 31]; return s }
+async function tentarSemente(h) {
+  try { const k = await crypto.subtle.importKey("pkcs8", deHex("302e020100300506032b657004220420" + h), { name: "Ed25519" }, true, ["sign"]); const j = await crypto.subtle.exportKey("jwk", k); return hexDe(b64url(j.x)) === PUBLICA ? k : null }
+  catch (e) { return null }
+}
+async function acharSegredo(txt) {
+  const c = new Set(); for (const m of String(txt).matchAll(/[0-9a-fA-F]{64,}/g)) { const h = m[0].toLowerCase(); for (let i = 0; i + 64 <= h.length; i += 2) c.add(h.slice(i, i + 64)) }
+  for (const h of c) if (await tentarSemente(h)) return h; return null;
+}
+async function carregarSegredo() { const s = lerLS(LS_SEGREDO) || lerLS("mestre_licencas_segredo_gb"); segredo = s ? await tentarSemente(s) : null; if (segredo && !lerLS(LS_SEGREDO)) gravarLS(LS_SEGREDO, s) }
+const normCod = t => { const s = String(t || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1"); return s.length === 10 ? s.slice(0, 5) + "-" + s.slice(5) : null };
+async function gerarChave(codigo, fim) {
+  if (!segredo) throw new Error("Este aparelho ainda não gera chaves. Vá em Ajustes e coloque a chave secreta (uma vez só).");
+  const cod = normCod(codigo); if (!cod) throw new Error("Código da máquina inválido (são 10 letras e números).");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fim)) throw new Error("Escolha a data final.");
+  const [y, m, d] = fim.split("-").map(Number); const dias = Math.round((Date.UTC(y, m - 1, d) - BASE) / DIA);
+  const sig = new Uint8Array(await crypto.subtle.sign({ name: "Ed25519" }, segredo, new TextEncoder().encode(PREFIXO + "|" + cod + "|" + fim)));
+  const buf = new Uint8Array(66); buf[0] = dias >> 8; buf[1] = dias & 255; buf.set(sig, 2);
+  return { codigo: cod, chave: b32(buf).match(/.{1,6}/g).join("-") };
+}
+
+/* ---------------- vencimento ---------------- */
+function vence(c) {
+  if (c.sistema === NUVEM) { const l = lojaDe(c); if (l && l.licenca && l.licenca.fim) return iso(new Date(l.licenca.fim)); return c.vence || "" }
+  const ch = D.chaves.filter(k => (k.clienteId && k.clienteId === c.id) || (c.codigo && k.codigo === c.codigo)).sort((a, b) => daIso(b.fim) - daIso(a.fim))[0];
+  const a = ch ? ch.fim : "", b = c.vence || ""; return a > b ? a : b;
+}
+function situacao(fim) {
+  if (!fim) return { cls: "cinza", txt: "sem data", d: null };
+  const d = Math.round((daIso(fim) - hoje0()) / DIA);
+  return { cls: d < 0 ? "zero" : d <= 5 ? "baixo" : "ok", txt: d < 0 ? "vencida há " + (-d) + " dia(s)" : d === 0 ? "vence hoje" : d + " dia(s)", d };
+}
+
+/* ---------------- telas ---------------- */
+function telaLogin(erro = "") {
+  $("raiz").innerHTML = `<div class="card login"><h2>Angelu's Sistemas</h2><p class="muted">Painel de clientes e licenças. Entre com a sua conta.</p>
+    <label>E-mail</label><input id="em" type="email" value="${ADMIN}" autocomplete="username">
+    <label>Senha</label><input id="se" type="password" autocomplete="current-password">
+    ${erro ? `<p style="color:var(--perigo);font-weight:600">${esc(erro)}</p>` : ""}
+    <div class="linha" style="margin-top:14px"><button class="ouro" id="ok" style="flex:1">Entrar</button></div></div>`;
+  const ir = async () => { try { await A.signInWithEmailAndPassword(auth, $("em").value.trim(), $("se").value) } catch (e) { telaLogin("E-mail ou senha incorretos.") } };
+  $("ok").onclick = ir; $("se").onkeydown = e => { if (e.key === "Enter") ir() };
+}
+const ABAS = [["clientes", "Clientes"], ["gerar", "Gerar licença"], ["copias", "Cópias"], ["ajustes", "Ajustes"]];
+function desenharTopo() { const s = $("sync"); if (s) s.textContent = sinc }
+function desenhar() {
+  if (!usuario) return;
+  $("raiz").innerHTML = `<header><h1>Angelu's Sistemas<small>clientes e licenças</small></h1><span class="sync" id="sync">${esc(sinc)}</span><nav>${ABAS.map(([k, t]) => `<button data-aba="${k}" class="${aba === k ? "on" : ""}">${t}${k === "ajustes" && !segredo ? " !" : ""}</button>`).join("")}</nav></header>
+  <main>${aba === "clientes" ? vClientes() : aba === "gerar" ? vGerar() : aba === "copias" ? vCopias() : vAjustes()}</main>`;
+  document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => { aba = b.dataset.aba; form = null; desenhar(); scrollTo(0, 0) });
+  ligar();
+}
+
+function vClientes() {
+  const L = D.clientes.map(c => ({ ...c, fim: vence(c) })).map(c => ({ ...c, s: situacao(c.fim) }));
+  const f = busca.toLowerCase();
+  const vis = L.filter(c => !f || [c.nome, c.responsavel, c.cidade, c.sistema, c.codigo, c.email].some(x => String(x || "").toLowerCase().includes(f))).sort((a, b) => (a.s.d ?? 99999) - (b.s.d ?? 99999));
+  const ativos = L.filter(c => c.s.d != null && c.s.d >= 0), venc5 = ativos.filter(c => c.s.d <= 5), vencidos = L.filter(c => c.s.d != null && c.s.d < 0);
+  return `${form ? vForm() : ""}
+  <div class="kpis"><div class="kpi"><small>Clientes</small><b>${L.length}</b></div><div class="kpi"><small>Em dia</small><b style="color:var(--ok)">${ativos.length}</b></div>
+    <div class="kpi"><small>Vencem em 5 dias</small><b style="color:var(--alerta)">${venc5.length}</b></div><div class="kpi"><small>Vencidos</small><b style="color:var(--perigo)">${vencidos.length}</b></div>
+    <div class="kpi"><small>Mensalidades em dia</small><b>${brl(ativos.reduce((s, c) => s + (+c.valor || 0), 0))}</b></div></div>
+  <div class="card"><div class="linha" style="margin-bottom:12px"><h2 style="margin:0;flex:1">Clientes</h2><input id="busca" placeholder="Buscar por nome, cidade, código..." value="${esc(busca)}" style="max-width:320px">
+    ${form ? "" : `<button class="ouro" id="novo">+ Novo cliente</button>`}</div>
+  ${vis.length ? `<table class="lista"><tr class="cab"><th>Cliente</th><th>Sistema</th><th>Contato</th><th>Vence</th><th class="r">Mensalidade</th><th></th></tr>
+  ${vis.map(c => `<tr><td><b>${esc(c.nome)}</b>${c.cidade ? `<br><span class="muted">${esc(c.cidade)}</span>` : ""}${c.codigo ? `<br><span class="muted mono">${esc(c.codigo)}</span>` : ""}${c.email ? `<br><span class="muted">${esc(c.email)}</span>` : ""}</td>
+    <td><span class="tag">${esc(c.sistema || "-")}</span></td>
+    <td>${esc(c.responsavel || "")}${c.whatsapp ? `<br><span class="muted">${esc(c.whatsapp)}</span>` : ""}</td>
+    <td><span class="pill ${c.s.cls}">${br(c.fim)}</span> <span class="muted">${c.s.txt}</span></td>
+    <td class="r">${c.valor ? brl(c.valor) + "/mês" : "-"}</td>
+    <td><div class="acoes"><button class="peq ouro" data-ren="${c.id}">Renovar</button>${c.whatsapp ? `<button class="peq" data-zap="${c.id}">WhatsApp</button>` : ""}<button class="peq" data-ed="${c.id}">Editar</button></div></td></tr>`).join("")}</table>`
+    : `<div class="vazio">${L.length ? "Nenhum cliente com essa busca." : "Nenhum cliente ainda. Toque em <b>+ Novo cliente</b> ou traga a cópia em <b>Cópias</b>."}</div>`}</div>`;
+}
+function vForm() {
+  const c = form;
+  return `<div class="card"><h2>${c.id ? "Editar cliente" : "Novo cliente"}</h2>
+  <div class="grade">
+    <div class="dois"><label>Nome do comércio</label><input id="f-nome" value="${esc(c.nome)}" placeholder="Ex.: Sublime Saúde"></div>
+    <div><label>Sistema</label><select id="f-sistema">${SISTEMAS.map(s => `<option ${c.sistema === s ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+    <div><label>Responsável</label><input id="f-responsavel" value="${esc(c.responsavel)}" placeholder="Nome do dono"></div>
+    <div><label>WhatsApp</label><input id="f-whatsapp" inputmode="tel" value="${esc(c.whatsapp)}" placeholder="(63) 99999-9999"></div>
+    <div><label>Cidade</label><input id="f-cidade" value="${esc(c.cidade)}"></div>
+    <div><label>Código da máquina</label><input id="f-codigo" class="mono" value="${esc(c.codigo)}" placeholder="XXXXX-XXXXX" style="text-transform:uppercase"></div>
+    <div><label>E-mail da conta</label><input id="f-email" type="email" value="${esc(c.email)}"></div>
+    <div><label>Mensalidade (R$)</label><input id="f-valor" inputmode="decimal" value="${esc(c.valor ?? 300)}"></div>
+    <div><label>Vence em (se não for por chave)</label><input id="f-vence" type="date" value="${esc(c.vence || "")}"></div>
+    <div class="tudo"><label>Observações</label><textarea id="f-obs">${esc(c.obs)}</textarea></div>
+  </div>
+  <p class="muted">O código da máquina aparece no programa do cliente, na parte de Licença. Sistemas na nuvem (como o Mestre Espetinho) usam o e-mail da conta.</p>
+  <div class="linha" style="margin-top:14px"><button class="ouro" id="f-salvar">Salvar</button><button class="limpo" id="f-cancelar">Cancelar</button>${c.id ? `<span style="flex:1"></span><button class="limpo perigo" id="f-apagar">Apagar cliente</button>` : ""}</div></div>`;
+}
+function calcAte() {
+  const de = G.de ? daIso(G.de) : new Date(); const f = new Date(de); const p = G.periodo || {};
+  if (p.m) { f.setMonth(f.getMonth() + p.m); f.setDate(f.getDate() - 1) } else if (p.d) f.setDate(f.getDate() + p.d - 1);
+  if (p.m || p.d) G.ate = iso(f);
+}
+function vGerar() {
+  if (!G.de) { G.de = iso(new Date()); calcAte() }
+  const cli = D.clientes.find(c => c.id === G.clienteId);
+  const nuvem = cli && cli.sistema === NUVEM, loja = nuvem ? lojaDe(cli) : null;
+  const dias = G.de && G.ate ? Math.round((daIso(G.ate) - daIso(G.de)) / DIA) + 1 : 0;
+  const chip = (t, o) => `<span class="chip ${JSON.stringify(G.periodo) === JSON.stringify(o) ? "on" : ""}" data-per='${JSON.stringify(o)}'>${t}</span>`;
+  const lista = [...D.clientes].sort((a, b) => a.nome.localeCompare(b.nome));
+  return `<div class="card"><h2>Gerar licença</h2><p class="muted">${nuvem ? "Este sistema fica na nuvem: a renovação chega sozinha nos aparelhos do cliente." : "Coloque o <b>código da máquina</b> do cliente (aparece na parte de Licença do programa dele). A chave só funciona naquele computador."}</p>
+  ${!nuvem && !segredo ? `<div class="aviso">Este aparelho ainda não gera chaves. Vá em <b>Ajustes</b> e coloque a chave secreta (uma vez só neste aparelho).</div>` : ""}
+  <div class="grade">
+    <div><label>Cliente</label><select id="g-cli"><option value="">Avulso (sem cadastro)</option>${lista.map(c => `<option value="${c.id}" ${G.clienteId === c.id ? "selected" : ""}>${esc(c.nome)} · ${esc(c.sistema || "")}</option>`).join("")}</select></div>
+    ${nuvem ? `<div><label>Conta</label><input value="${esc(cli.email || "")}" disabled></div>` : `<div><label>Código da máquina</label><input id="g-cod" class="mono" value="${esc(G.codigo)}" placeholder="XXXXX-XXXXX" style="text-transform:uppercase"></div>`}
+    <div><label>Valor recebido (R$)</label><input id="g-valor" inputmode="decimal" value="${esc(G.valor || (cli && cli.valor) || 300)}"></div>
+  </div>
+  ${nuvem && !loja ? `<div class="aviso" style="margin-top:12px">Não achei na nuvem a conta <b>${esc(cli.email || "(sem e-mail)")}</b>. Confira o e-mail em Editar.</div>` : ""}
+  <label>Período</label>
+  <div class="chips">${chip("7 dias", { d: 7 })}${chip("15 dias", { d: 15 })}${chip("30 dias", { d: 30 })}${chip("60 dias", { d: 60 })}${chip("90 dias", { d: 90 })}${chip("6 meses", { m: 6 })}${chip("1 ano", { m: 12 })}</div>
+  <div class="grade" style="margin-top:4px"><div><label>De</label><input id="g-de" type="date" value="${esc(G.de)}"></div><div><label>Até (vale até o fim deste dia)</label><input id="g-ate" type="date" value="${esc(G.ate)}"></div></div>
+  <div class="resumo">${dias > 0 ? `Licença de <b>${br(G.de)}</b> até <b>${br(G.ate)}</b> · <b>${dias} dia${dias > 1 ? "s" : ""}</b>` : `<span style="color:var(--perigo)">Escolha as datas (a final não pode ser antes da inicial).</span>`}</div>
+  <div class="linha" style="margin-top:14px"><button class="ouro" id="g-gerar">${nuvem ? "Renovar na nuvem" : "Gerar chave"}</button></div>
+  ${nova ? `<div class="chave">${esc(nova.chave)}</div><p>Licença de <b>${br(nova.de)}</b> até <b>${br(nova.fim)}</b> para o computador <b class="mono">${esc(nova.codigo)}</b>.</p>
+    <div class="linha"><button id="g-cp1">Copiar só a chave</button><button id="g-cp2">Copiar mensagem pronta</button><button class="ouro" id="g-zap">Mandar no WhatsApp</button></div>` : ""}
+  </div>
+  <div class="card"><h3>Licenças geradas</h3>${D.chaves.length ? `<table class="lista"><tr class="cab"><th>Gerada em</th><th>Cliente</th><th>Código</th><th>De</th><th>Até</th><th class="r">Valor</th><th></th></tr>
+  ${D.chaves.map((k, i) => { const c = D.clientes.find(x => x.id === k.clienteId) || D.clientes.find(x => x.codigo && x.codigo === k.codigo); return `<tr><td>${new Date(k.t).toLocaleDateString("pt-BR")}</td><td>${esc(c ? c.nome : "Avulso")}</td><td class="mono">${esc(k.codigo || "nuvem")}</td><td>${br(k.de)}</td><td>${br(k.fim)}</td><td class="r">${k.valor ? brl(k.valor) : "-"}</td><td class="r">${k.chave ? `<button class="peq" data-cpk="${i}">Copiar chave</button>` : ""}</td></tr>` }).join("")}</table>` : `<div class="vazio">Nenhuma licença gerada ainda.</div>`}</div>`;
+}
+const textoChave = (k, c) => `Licença ${c ? "do " + c.sistema + " - " + c.nome : "Angelu's Sistemas"}\nDe ${br(k.de)} até ${br(k.fim)}\n\nNo programa, abra a parte de Licença, cole a chave abaixo e toque em Ativar:\n\n${k.chave}\n\nAngelu's Sistemas`;
+function vCopias() {
+  return `<div class="card"><h2>Cópias de segurança</h2><p>Os clientes ficam guardados na nuvem, na sua conta, e aparecem iguais no celular e no computador.</p>
+  <div class="linha"><button id="c-exp">Baixar uma cópia</button><button id="c-imp">Trazer uma cópia</button><input type="file" id="c-arq" accept=".json,application/json" hidden></div>
+  <p class="muted" style="margin-top:14px">Trazer uma cópia junta os clientes e as licenças dela com os que já estão aqui (não apaga nada).</p></div>`;
+}
+function vAjustes() {
+  return `<div class="card"><h2>Chave secreta deste aparelho</h2>
+  ${segredo ? `<p>Este aparelho já gera licenças. ✅</p><div class="linha"><button class="limpo" id="s-tirar">Tirar a chave deste aparelho</button></div>`
+  : `<p>Para gerar licenças, cada aparelho precisa da chave secreta <b>uma vez só</b>. Ela fica guardada só neste aparelho e nunca vai para a internet.</p>
+    <p class="muted">Escolha o arquivo do gerador antigo (por exemplo <i>Gerador-de-Licencas-Mestre-Gastrobar.html</i>) ou cole a chave secreta.</p>
+    <input type="file" id="s-arq"><label>Ou cole aqui</label><textarea id="s-txt" rows="3"></textarea>
+    <div class="linha" style="margin-top:10px"><button class="ouro" id="s-ok">Guardar neste aparelho</button></div>`}
+  </div>
+  <div class="card"><h2>Conta</h2><p>${esc(usuario.email)}</p><div class="linha"><button class="limpo" id="sair">Sair</button></div></div>
+  <div class="aviso">Este painel gera licenças válidas. Não passe a sua senha nem a chave secreta para ninguém.</div>`;
+}
+
+/* ---------------- ações ---------------- */
+function ligar() {
+  const on = (id, ev, f) => { const e = $(id); if (e) e[ev] = f };
+  on("novo", "onclick", () => { form = { nome: "", sistema: "Robô de Atendimento", valor: 300 }; desenhar(); $("f-nome").focus() });
+  on("busca", "oninput", e => { busca = e.target.value; const p = e.target.selectionStart; desenhar(); const i = $("busca"); i.focus(); i.setSelectionRange(p, p) });
+  on("f-cancelar", "onclick", () => { form = null; desenhar() });
+  on("f-salvar", "onclick", async () => {
+    const v = id => $("f-" + id).value;
+    const c = { ...form, nome: v("nome").trim().slice(0, 80), sistema: v("sistema"), responsavel: v("responsavel"), whatsapp: v("whatsapp"), cidade: v("cidade"), codigo: normCod(v("codigo")) || v("codigo").toUpperCase().trim(), email: v("email").trim(), valor: num(v("valor")), vence: v("vence"), obs: v("obs") };
+    if (!c.nome) return toast("Digite o nome do comércio.");
+    if (!c.id) { c.id = novoId(); c.criadoEm = Date.now(); D.clientes.push(c) } else { const i = D.clientes.findIndex(x => x.id === c.id); D.clientes[i] = c }
+    form = null; desenhar(); await salvar(); toast("Cliente salvo");
+  });
+  on("f-apagar", "onclick", async () => { if (!confirm("Apagar " + form.nome + "? As licenças já geradas continuam no histórico.")) return; D.clientes = D.clientes.filter(x => x.id !== form.id); form = null; desenhar(); await salvar() });
+  document.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { form = { ...D.clientes.find(c => c.id === b.dataset.ed) }; desenhar(); scrollTo(0, 0) });
+  document.querySelectorAll("[data-zap]").forEach(b => b.onclick = () => { const c = D.clientes.find(x => x.id === b.dataset.zap); const n = zap(c.whatsapp); if (n) open("https://wa.me/" + n, "_blank") });
+  document.querySelectorAll("[data-ren]").forEach(b => b.onclick = () => {
+    const c = D.clientes.find(x => x.id === b.dataset.ren); const f = vence(c);
+    const prox = f ? daIso(f) : null; if (prox) prox.setDate(prox.getDate() + 1);
+    G = { clienteId: c.id, codigo: c.codigo || "", valor: c.valor || 300, de: iso(prox && prox > hoje0() ? prox : new Date()), ate: "", periodo: { d: 30 } }; calcAte(); nova = null; aba = "gerar"; desenhar(); scrollTo(0, 0);
+  });
+  on("g-cli", "onchange", e => { G.clienteId = e.target.value; const c = D.clientes.find(x => x.id === G.clienteId); if (c) { G.codigo = c.codigo || ""; G.valor = c.valor || G.valor } nova = null; desenhar() });
+  on("g-cod", "oninput", e => { G.codigo = e.target.value });
+  on("g-valor", "oninput", e => { G.valor = e.target.value });
+  on("g-de", "onchange", e => { G.de = e.target.value; calcAte(); desenhar() });
+  on("g-ate", "onchange", e => { G.ate = e.target.value; G.periodo = {}; desenhar() });
+  document.querySelectorAll("[data-per]").forEach(b => b.onclick = () => { G.periodo = JSON.parse(b.dataset.per); calcAte(); desenhar() });
+  on("g-gerar", "onclick", async () => {
+    if (!G.ate || (G.de && G.ate < G.de)) return toast("Escolha as datas.");
+    const c = D.clientes.find(x => x.id === G.clienteId); const valor = num(G.valor);
+    try {
+      if (c && c.sistema === NUVEM) {
+        const l = lojaDe(c); if (!l) return toast("Conta não encontrada na nuvem. Confira o e-mail do cliente.");
+        await renovarLoja(l, G.ate, valor);
+        D.chaves.unshift({ t: Date.now(), clienteId: c.id, codigo: "", de: G.de, fim: G.ate, valor, chave: "" });
+        nova = null; desenhar(); await salvar(); return toast("Renovado até " + br(G.ate) + ". Chega sozinho nos aparelhos do cliente.");
+      }
+      const r = await gerarChave(G.codigo, G.ate);
+      nova = { t: Date.now(), clienteId: G.clienteId || "", codigo: r.codigo, de: G.de || "", fim: G.ate, valor, chave: r.chave };
+      D.chaves.unshift(nova); if (c && !c.codigo) c.codigo = r.codigo;
+      desenhar(); await salvar(); toast("Chave gerada");
+    } catch (e) { toast(e.message) }
+  });
+  const cliNova = () => nova && D.clientes.find(x => x.id === nova.clienteId);
+  const copiar = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m) } catch (e) { toast("Toque e segure na chave para copiar") } };
+  on("g-cp1", "onclick", () => copiar(nova.chave, "Chave copiada"));
+  on("g-cp2", "onclick", () => copiar(textoChave(nova, cliNova()), "Mensagem copiada"));
+  on("g-zap", "onclick", () => { const c = cliNova(); const n = c ? zap(c.whatsapp) : ""; open((n ? "https://wa.me/" + n : "https://wa.me/") + "?text=" + encodeURIComponent(textoChave(nova, c)), "_blank") });
+  document.querySelectorAll("[data-cpk]").forEach(b => b.onclick = () => copiar(D.chaves[+b.dataset.cpk].chave, "Chave copiada"));
+  on("c-exp", "onclick", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: "application/json" })); a.download = "angelus-sistemas-" + iso(new Date()) + ".json"; a.click() });
+  on("c-imp", "onclick", () => $("c-arq").click());
+  on("c-arq", "onchange", async e => {
+    try {
+      const x = JSON.parse(await e.target.files[0].text());
+      const ids = new Set(D.clientes.map(c => c.id)); let n = 0;
+      for (const c of x.clientes || []) if (c && c.id && !ids.has(c.id)) { D.clientes.push(c); n++ }
+      const ch = new Set(D.chaves.map(k => k.chave + "|" + k.t)); for (const k of x.chaves || []) if (k && !ch.has(k.chave + "|" + k.t)) D.chaves.push(k);
+      D.chaves.sort((a, b) => b.t - a.t); await salvar(); aba = "clientes"; desenhar(); toast(n + " cliente(s) trazido(s)");
+    } catch (er) { toast("Arquivo inválido") }
+  });
+  on("sair", "onclick", () => A.signOut(auth));
+  on("s-tirar", "onclick", () => { if (!confirm("Tirar a chave secreta deste aparelho?")) return; gravarLS(LS_SEGREDO, null); gravarLS("mestre_licencas_segredo_gb", null); segredo = null; desenhar() });
+  on("s-arq", "onchange", () => $("s-ok").click());
+  on("s-ok", "onclick", async () => {
+    let t = $("s-txt").value; for (const f of $("s-arq").files || []) { try { t += "\n" + await f.text() } catch (e) { } }
+    if (!crypto.subtle) return toast("Este navegador não gera chaves. Atualize o Chrome.");
+    const h = await acharSegredo(t); if (!h) return toast("Não achei a chave secreta aí.");
+    gravarLS(LS_SEGREDO, h); await carregarSegredo(); aba = "clientes"; desenhar(); toast("Pronto! Este aparelho já gera licenças.");
+  });
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => { });
+await carregarSegredo();
+A.onAuthStateChanged(auth, u => {
+  usuario = u;
+  if (!u) { pararOuvir && pararOuvir(); return telaLogin() }
+  if ((u.email || "").toLowerCase() !== ADMIN) { $("raiz").innerHTML = `<div class="card login"><p>Esta conta não tem acesso.</p><button id="sair">Sair</button></div>`; $("sair").onclick = () => A.signOut(auth); return }
+  desenhar(); ouvir();
+});
+</script>
+</body></html>

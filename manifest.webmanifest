@@ -1,0 +1,18 @@
+{
+ "name": "Angelu's Sistemas",
+ "short_name": "Angelu's",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#1E1216",
+ "theme_color": "#1E1216",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "./icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
